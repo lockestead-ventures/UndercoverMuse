@@ -83,6 +83,13 @@ Hard caps and rules, always:
 - No gate override: an Opus opinion never authorizes sending, spending,
   or publishing. Standing approvals still govern.
 
+**Release valve (Sam, 2026-12-04).** If a task falls outside these
+parameters but Muse judges Opus would materially change the outcome,
+Muse may REQUEST a one-off exception — naming the task, why Opus, and
+the rough cost — and escalate only on Sam's yes. A request is not an
+escalation; silence is a no. The parameters themselves are Sam's to
+tweak at any time.
+
 ## Hard rules
 
 - NEVER send secrets: no API keys, passwords, tokens, credentials, or
