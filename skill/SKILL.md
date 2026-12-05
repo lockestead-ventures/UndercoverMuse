@@ -50,6 +50,13 @@ python3 <UndercoverMuse>/bin/undercover_muse.py \
   Every consultation is appended to the repo's `consultations.jsonl` audit
   log automatically.
 
+## Model policy
+
+Default to the latest Sonnet (currently claude-sonnet-5-5) — the right
+weight for prompt generation and once-overing Muse's thought process
+(Sam, 2026-12-04). Opus is overkill for that work; pass `--model` for
+Opus only when a consultation is genuinely deep.
+
 ## Hard rules
 
 - NEVER send secrets: no API keys, passwords, tokens, credentials, or
