@@ -12,7 +12,7 @@ every time.
   arguments, or logs.
 - **A helper** (`bin/ask_claude.py`) that sends one structured consultation —
   TASK / ATTEMPT OR DRAFT / QUESTION — with a fixed framing system prompt at
-  temperature 0, and returns Claude's answer verbatim plus token usage.
+  and returns Claude's answer verbatim plus token usage.
 - **A skill** (`skill/SKILL.md`) that teaches the agent when a consultation
   is worth the user's API credits, when it isn't, and the hard rules: one
   question per consultation, no secrets ever sent, Claude's take reported as
@@ -44,8 +44,9 @@ Output is one JSON object: `{"model", "response", "usage", "logged_to"}`.
 
 ## Notes
 
-- Default model is `claude-sonnet-4-5` (`--model` to change). Temperature
-  is fixed at 0 — this tool is for repeatable counsel, not creative riffing.
+- Default model is `claude-sonnet-5-5` (`--model` to change). Current
+  Claude models no longer accept a temperature parameter, so none is sent;
+  the protocol's consistency comes from its fixed framing and structure.
 - Anthropic offers no OAuth flow for API access; the API key is the only
   programmatic route, and it can be workspace-scoped, capped, and revoked
   in the Console at any time.

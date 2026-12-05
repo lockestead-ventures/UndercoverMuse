@@ -41,8 +41,12 @@ python3 <ask-claude>/bin/ask_claude.py \
 
 - One question per consultation. If you have three questions, that's three
   consultations — or a sign the task needs breaking down first.
+- Include your own uncertainty and the strongest alternative you see, not
+  just your preferred plan. A consult that only carries your framing can
+  only ratify it. (From the kit's first live consultation, 2026-12-04:
+  Claude's own advice on how to be consulted.)
 - The helper frames every consultation with a fixed system prompt, at
-  temperature 0, and returns Claude's answer verbatim plus token usage.
+  and returns Claude's answer verbatim plus token usage.
   Every consultation is appended to the repo's `consultations.jsonl` audit
   log automatically.
 

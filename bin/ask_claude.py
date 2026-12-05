@@ -4,7 +4,8 @@
 One fixed protocol, every time:
   - a fixed framing system prompt (below, versioned with this file)
   - a fixed consultation structure: TASK / ATTEMPT OR DRAFT / QUESTION
-  - temperature 0, a configurable model (default claude-sonnet-4-5)
+  - a configurable model (default claude-sonnet-5-5); current models no
+    longer accept a temperature parameter, so none is sent
   - Claude's answer returned verbatim, plus token usage
   - every consultation appended to a local JSONL log for audit
 
@@ -14,7 +15,7 @@ through the dynamic_credentials surrogate.
 
 Usage:
   python3 ask_claude.py --task "..." [--attempt "..."] --question "..."
-                        [--model claude-sonnet-4-5] [--max-tokens 2048]
+                        [--model claude-sonnet-5-5] [--max-tokens 2048]
                         [--log /path/to/consultations.jsonl]
 
 Prints one JSON object: {"model", "response", "usage", "logged_to"}.
@@ -33,7 +34,7 @@ from dynamic_credentials import add_surrogate_to_request, read_json_response
 API_URL = "https://api.anthropic.com/v1/messages"
 API_HOST = "api.anthropic.com"
 CONNECTOR = "custom.anthropic"
-DEFAULT_MODEL = "claude-sonnet-4-5"
+DEFAULT_MODEL = "claude-sonnet-5-5"
 DEFAULT_MAX_TOKENS = 2048
 
 # The consultation framing. Versioned with this file; change it here and
@@ -78,7 +79,6 @@ def main() -> int:
     payload = {
         "model": args.model,
         "max_tokens": args.max_tokens,
-        "temperature": 0,
         "system": SYSTEM_PROMPT,
         "messages": [
             {"role": "user", "content": build_user_message(args.task, args.attempt, args.question)}
