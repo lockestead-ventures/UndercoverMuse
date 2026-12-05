@@ -6,7 +6,7 @@ description: Consult Anthropic's Claude for an independent second opinion on a t
 # Second Opinion — consulting Claude
 
 You have a standing consultation line to Anthropic's Claude through the
-`custom.anthropic` connector (helper: `bin/undercover_claude.py` in the UndercoverClaude
+`custom.anthropic` connector (helper: `bin/undercover_claude.py` in the UndercoverMuse
 repo). Claude is counsel, not authority: weigh its take against what you
 know about the user and their systems, and say when you consulted it on
 something that matters.
@@ -33,7 +33,7 @@ something that matters.
 Run the helper with exactly three inputs:
 
 ```
-python3 <UndercoverClaude>/bin/undercover_claude.py \
+python3 <UndercoverMuse>/bin/undercover_claude.py \
   --task "<what you're working on, in one or two sentences>" \
   --attempt "<your draft or approach so far, if any>" \
   --question "<the one specific question you want Claude's take on>"

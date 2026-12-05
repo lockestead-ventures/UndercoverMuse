@@ -1,4 +1,4 @@
-# UndercoverClaude
+# UndercoverMuse
 
 A deterministic second-opinion tool for [Muse](https://muse.ai) agents:
 when the agent is posed with a task and wants to know *"how would Claude do

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""UndercoverClaude: a deterministic second-opinion consultation with Anthropic's Claude.
+"""UndercoverMuse: a deterministic second-opinion consultation with Anthropic's Claude.
 
 One fixed protocol, every time:
   - a fixed framing system prompt (below, versioned with this file)
