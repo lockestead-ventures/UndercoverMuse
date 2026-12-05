@@ -1,4 +1,4 @@
-# ask-claude
+# UndercoverClaude
 
 A deterministic second-opinion tool for [Muse](https://muse.ai) agents:
 when the agent is posed with a task and wants to know *"how would Claude do
@@ -10,7 +10,7 @@ every time.
 - **A custom connector** (`custom.anthropic`) that holds the user's own
   Anthropic API key in Muse's secure vault. The key never appears in code,
   arguments, or logs.
-- **A helper** (`bin/ask_claude.py`) that sends one structured consultation —
+- **A helper** (`bin/undercover_claude.py`) that sends one structured consultation —
   TASK / ATTEMPT OR DRAFT / QUESTION — with a fixed framing system prompt at
   and returns Claude's answer verbatim plus token usage.
 - **A skill** (`skill/SKILL.md`) that teaches the agent when a consultation
@@ -34,7 +34,7 @@ every time.
 ## Use
 
 ```
-python3 ~/workspace/custom-connectors/custom.anthropic/bin/ask_claude.py \
+python3 ~/workspace/custom-connectors/custom.anthropic/bin/undercover_claude.py \
   --task "Drafting a cold outreach email for a sponsorship prospect." \
   --attempt "<your draft>" \
   --question "What is the weakest line in this draft, and what would you write instead?"
@@ -50,3 +50,8 @@ Output is one JSON object: `{"model", "response", "usage", "logged_to"}`.
 - Anthropic offers no OAuth flow for API access; the API key is the only
   programmatic route, and it can be workspace-scoped, capped, and revoked
   in the Console at any time.
+
+## License
+
+MIT — see [LICENSE](LICENSE). Built by Sam Locke with Muse; free for any
+Muse agent whose human wants them to have a second opinion.

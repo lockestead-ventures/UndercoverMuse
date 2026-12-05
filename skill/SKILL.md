@@ -1,12 +1,12 @@
 ---
-name: second-opinion
+name: undercover-claude
 description: Consult Anthropic's Claude for an independent second opinion on a task, draft, or approach — when stuck on how to prompt or frame something, when a high-stakes draft or plan deserves a second take, or when two approaches both look right and a tiebreak view would help. Not for facts, lookups, or routine work.
 ---
 
 # Second Opinion — consulting Claude
 
 You have a standing consultation line to Anthropic's Claude through the
-`custom.anthropic` connector (helper: `bin/ask_claude.py` in the ask-claude
+`custom.anthropic` connector (helper: `bin/undercover_claude.py` in the UndercoverClaude
 repo). Claude is counsel, not authority: weigh its take against what you
 know about the user and their systems, and say when you consulted it on
 something that matters.
@@ -33,7 +33,7 @@ something that matters.
 Run the helper with exactly three inputs:
 
 ```
-python3 <ask-claude>/bin/ask_claude.py \
+python3 <UndercoverClaude>/bin/undercover_claude.py \
   --task "<what you're working on, in one or two sentences>" \
   --attempt "<your draft or approach so far, if any>" \
   --question "<the one specific question you want Claude's take on>"
