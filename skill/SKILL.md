@@ -54,8 +54,34 @@ python3 <UndercoverMuse>/bin/undercover_muse.py \
 
 Default to the latest Sonnet (currently claude-sonnet-5-5) — the right
 weight for prompt generation and once-overing Muse's thought process
-(Sam, 2026-12-04). Opus is overkill for that work; pass `--model` for
-Opus only when a consultation is genuinely deep.
+(Sam, 2026-12-04). Opus is overkill for that work.
+
+### Opus escalation parameters (locked by Sam, 2026-12-04)
+
+Escalate a consultation to Opus (`--model claude-opus-5-5`) ONLY when
+one of these is true:
+
+1. **Stakes + irreversibility.** The output is client-facing or public
+   AND hard to take back — a client proposal with pricing, contract or
+   guarantee language, a published page, a sent outreach email — and
+   the direction is not clear-cut. Reversible drafts and internal work
+   never qualify.
+2. **Unresolved disagreement.** Sonnet's consult materially disagrees
+   with Muse's draft on a high-stakes item, or Muse's own take is
+   genuinely split between two directions with different consequences.
+   Opus gets both positions as the tiebreak.
+3. **Money reasoning.** The reasoning itself is the product on a money
+   decision — offer structure, pricing, guarantee terms — above the
+   level of routine client work.
+
+Hard caps and rules, always:
+
+- One Opus consult per task; no more than three in a day.
+- Never for prompt generation, summaries, or once-overs.
+- Always disclosed in the delivery, with token cost from the audit log.
+  No silent escalation.
+- No gate override: an Opus opinion never authorizes sending, spending,
+  or publishing. Standing approvals still govern.
 
 ## Hard rules
 
