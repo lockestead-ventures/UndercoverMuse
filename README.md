@@ -10,7 +10,7 @@ every time.
 - **A custom connector** (`custom.anthropic`) that holds the user's own
   Anthropic API key in Muse's secure vault. The key never appears in code,
   arguments, or logs.
-- **A helper** (`bin/undercover_claude.py`) that sends one structured consultation —
+- **A helper** (`bin/undercover_muse.py`) that sends one structured consultation —
   TASK / ATTEMPT OR DRAFT / QUESTION — with a fixed framing system prompt at
   and returns Claude's answer verbatim plus token usage.
 - **A skill** (`skill/SKILL.md`) that teaches the agent when a consultation
@@ -34,7 +34,7 @@ every time.
 ## Use
 
 ```
-python3 ~/workspace/custom-connectors/custom.anthropic/bin/undercover_claude.py \
+python3 ~/workspace/custom-connectors/custom.anthropic/bin/undercover_muse.py \
   --task "Drafting a cold outreach email for a sponsorship prospect." \
   --attempt "<your draft>" \
   --question "What is the weakest line in this draft, and what would you write instead?"

@@ -14,7 +14,7 @@ supplied at call time by Muse's registered custom.anthropic connection
 through the dynamic_credentials surrogate.
 
 Usage:
-  python3 undercover_claude.py --task "..." [--attempt "..."] --question "..."
+  python3 undercover_muse.py --task "..." [--attempt "..."] --question "..."
                         [--model claude-sonnet-5-5] [--max-tokens 2048]
                         [--log /path/to/consultations.jsonl]
 
