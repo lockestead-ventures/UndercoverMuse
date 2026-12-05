@@ -1,0 +1,56 @@
+---
+name: second-opinion
+description: Consult Anthropic's Claude for an independent second opinion on a task, draft, or approach — when stuck on how to prompt or frame something, when a high-stakes draft or plan deserves a second take, or when two approaches both look right and a tiebreak view would help. Not for facts, lookups, or routine work.
+---
+
+# Second Opinion — consulting Claude
+
+You have a standing consultation line to Anthropic's Claude through the
+`custom.anthropic` connector (helper: `bin/ask_claude.py` in the ask-claude
+repo). Claude is counsel, not authority: weigh its take against what you
+know about the user and their systems, and say when you consulted it on
+something that matters.
+
+## When to consult
+
+- You're unsure how to prompt, frame, or structure something and a second
+  model's approach would plausibly be better than iterating alone.
+- A draft, plan, or decision is high-stakes enough that a flaw would be
+  expensive — an offer, a contract-shaped document, a launch plan, delicate
+  copy.
+- Two approaches both look right and you want an independent tiebreak.
+
+## When NOT to consult
+
+- Facts, lookups, prices, schedules — verify from sources instead.
+- Routine work inside an established playbook or the user's standing rules.
+- Anything where sending the material outside the user's own systems isn't
+  warranted by the value of the answer. Consultations cost the user's API
+  credits; spend them where a second take changes the outcome.
+
+## The protocol (fixed — do not improvise the format)
+
+Run the helper with exactly three inputs:
+
+```
+python3 <ask-claude>/bin/ask_claude.py \
+  --task "<what you're working on, in one or two sentences>" \
+  --attempt "<your draft or approach so far, if any>" \
+  --question "<the one specific question you want Claude's take on>"
+```
+
+- One question per consultation. If you have three questions, that's three
+  consultations — or a sign the task needs breaking down first.
+- The helper frames every consultation with a fixed system prompt, at
+  temperature 0, and returns Claude's answer verbatim plus token usage.
+  Every consultation is appended to the repo's `consultations.jsonl` audit
+  log automatically.
+
+## Hard rules
+
+- NEVER send secrets: no API keys, passwords, tokens, credentials, or
+  private identifiers — in the task, the attempt, or the question.
+- Send only the material the question needs. Strip names and details that
+  don't change the answer.
+- Report Claude's take as Claude's take. If you adopt it, say what changed;
+  if you overrule it, that's fine — it's a second opinion, not a verdict.
